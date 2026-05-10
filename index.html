@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Mother's Day ❤️</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      overflow-x:hidden;
+      background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+      color:white;
+    }
+
+    section{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      text-align:center;
+      position:relative;
+    }
+
+    h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      animation:fadeIn 2s ease;
+    }
+
+    h2{
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    p{
+      max-width:800px;
+      font-size:1.2rem;
+      line-height:1.8;
+    }
+
+    .btn{
+      margin-top:30px;
+      padding:15px 35px;
+      border:none;
+      border-radius:40px;
+      background:white;
+      color:#ff4f7b;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:#ffe4ea;
+    }
+
+    .heart{
+      position:absolute;
+      color:white;
+      font-size:20px;
+      animation:float 6s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+      100%{
+        transform:translateY(-10vh) scale(1.5);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .gallery{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .gallery img{
+      width:250px;
+      height:300px;
+      object-fit:cover;
+      border-radius:20px;
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    .message-box{
+      margin-top:30px;
+      padding:25px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.15);
+      backdrop-filter:blur(10px);
+      max-width:700px;
+    }
+
+    .footer{
+      font-size:1.3rem;
+      font-weight:600;
+    }
+
+    .typing{
+      border-right:3px solid white;
+      white-space:nowrap;
+      overflow:hidden;
+      width:0;
+      animation:typing 4s steps(40,end) forwards,
+                blink 0.8s infinite;
+    }
+
+    @keyframes typing{
+      from{width:0}
+      to{width:100%}
+    }
+
+    @keyframes blink{
+      50%{
+        border-color:transparent;
+      }
+    }
+
+    .music-note{
+      position:fixed;
+      top:20px;
+      right:20px;
+      background:white;
+      color:#ff4f7b;
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      font-size:22px;
+      z-index:1000;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .quote{
+      margin-top:20px;
+      font-style:italic;
+      font-size:1.4rem;
+    }
+
+    .memory-btn{
+      margin-top:20px;
+    }
+
+    #memoryText{
+      margin-top:20px;
+      font-size:1.3rem;
+      min-height:50px;
+      transition:0.3s;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Music Button -->
+  <div class="music-note" onclick="toggleMusic()">🎵</div>
+
+  <!-- Audio -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+  </audio>
+
+  <!-- Floating Hearts -->
+  <script>
+    for(let i=0;i<40;i++){
+      let heart=document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML='❤️';
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.animationDuration=(3+Math.random()*5)+'s';
+      heart.style.fontSize=(15+Math.random()*30)+'px';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Hero Section -->
+  <section>
+    <h1>Happy Mother's Day ❤️</h1>
+
+    <p class="typing">
+      Thank you for being my strength, my guide, and my home.
+    </p>
+
+    <button class="btn" onclick="scrollToSection()">
+      Open Your Surprise
+    </button>
+  </section>
+
+  <!-- Letter Section -->
+  <section id="letter">
+    <h2>A Letter For You 💌</h2>
+
+    <div class="message-box">
+      <p>
+        Dear Mom,<br><br>
+
+        Thank you for every sacrifice, every sleepless night,
+        every smile, and every moment you stood beside me.
+        No words will ever truly be enough to describe how
+        grateful I am for you.<br><br>
+
+        You are my first teacher, my biggest supporter,
+        and the reason I always keep moving forward.<br><br>
+
+        I may not say it every day, but I love you more
+        than anything in this world ❤️
+      </p>
+    </div>
+
+    <div class="quote">
+      “A mother’s love is endless.”
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section>
+    <h2>Beautiful Memories 📸</h2>
+
+    <div class="gallery">
+      <img src="img1.jpg" />
+      <img src="img2.jpg" />
+      <img src="img3.jpg" />
+    </div>
+  </section>
+
+  <!-- Memory Jar -->
+  <section>
+    <h2>Memory Jar 💖</h2>
+
+    <p>
+      Click below to reveal special memories and messages.
+    </p>
+
+    <button class="btn memory-btn" onclick="showMemory()">
+      Reveal Memory
+    </button>
+
+    <div id="memoryText"></div>
+  </section>
+
+  <!-- Ending -->
+  <section>
+    <h2>To The Best Mom In The World 🌸</h2>
+
+    <p class="footer">
+      You are my first home, my forever inspiration,
+      and my greatest blessing ❤️
+    </p>
+
+    <button class="btn" onclick="showLove()">
+      One Last Surprise
+    </button>
+  </section>
+
+  <script>
+
+    function scrollToSection(){
+      document.getElementById('letter').scrollIntoView({
+        behavior:'smooth'
+      });
+    }
+
+    const memories=[
+      "Thank you for always believing in me ❤️",
+      "I still remember all the times you stayed awake for me 🌙",
+      "Your hugs always made everything better 🤗",
+      "You are the reason I never give up 💪",
+      "Every success of mine belongs to you 🌸",
+      "Home is wherever you are 🏡"
+    ];
+
+    function showMemory(){
+      const random=Math.floor(Math.random()*memories.length);
+      document.getElementById('memoryText').innerHTML=memories[random];
+    }
+
+    function showLove(){
+      alert("I LOVE YOU MOM ❤️");
+    }
+
+    const music=document.getElementById("bgMusic");
+
+    function toggleMusic(){
+      if(music.paused){
+        music.play();
+      }else{
+        music.pause();
+      }
+    }
+
+  </script>
+
+</body>
+</html>
